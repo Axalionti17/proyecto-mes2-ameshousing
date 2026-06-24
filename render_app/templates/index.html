@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Predicción de Precio de Viviendas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <h1>Predicción del precio de viviendas</h1>
+            <p class="intro">Esta aplicación utiliza un modelo Random Forest entrenado con el dataset Ames Housing para estimar el precio de venta de una vivienda.</p>
+            <div class="model-info">
+                <p><strong>Modelo:</strong> {{ modelo_info.modelo }}</p>
+                <p><strong>Escenario:</strong> {{ modelo_info.escenario }}</p>
+                <p><strong>Variable objetivo:</strong> {{ modelo_info.variable_objetivo }}</p>
+                <p><strong>Unidad del resultado:</strong> {{ modelo_info.unidad_prediccion }}</p>
+            </div>
+            {% if errores %}
+                <div class="error-box"><strong>Revisa los siguientes puntos:</strong><ul>{% for error in errores %}<li>{{ error }}</li>{% endfor %}</ul></div>
+            {% endif %}
+            <form method="POST" class="form-grid">
+                <div class="form-group"><label for="overall_qual">Calidad general de la vivienda</label><input type="number" id="overall_qual" name="overall_qual" min="1" max="10" step="1" value="{{ valores.overall_qual }}" required><small>Valor de 1 a 10.</small></div>
+                <div class="form-group"><label for="gr_liv_area">Área habitable sobre nivel del suelo</label><input type="number" id="gr_liv_area" name="gr_liv_area" min="1" step="1" value="{{ valores.gr_liv_area }}" required><small>Área en pies cuadrados.</small></div>
+                <div class="form-group"><label for="garage_cars">Capacidad del garaje</label><input type="number" id="garage_cars" name="garage_cars" min="0" max="5" step="1" value="{{ valores.garage_cars }}" required><small>Número de autos.</small></div>
+                <div class="form-group"><label for="exter_qual">Calidad exterior</label><select id="exter_qual" name="exter_qual" required>{% for option in exter_qual_options %}<option value="{{ option }}" {% if valores.exter_qual == option %}selected{% endif %}>{{ option }}</option>{% endfor %}</select><small>Ex=Excelente, Gd=Buena, TA=Promedio, Fa=Regular, Po=Baja.</small></div>
+                <div class="form-group"><label for="garage_area">Área del garaje</label><input type="number" id="garage_area" name="garage_area" min="0" step="1" value="{{ valores.garage_area }}" required><small>Área en pies cuadrados.</small></div>
+                <div class="form-group"><label for="total_bsmt_sf">Área total del sótano</label><input type="number" id="total_bsmt_sf" name="total_bsmt_sf" min="0" step="1" value="{{ valores.total_bsmt_sf }}" required><small>Área en pies cuadrados.</small></div>
+                <button class="btn" type="submit">Predecir precio</button>
+            </form>
+            {% if resultado %}<div class="result-box"><h2>Precio estimado</h2><p class="result-number">{{ resultado }}</p></div>{% endif %}
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+    "nombre_proyecto": "Predicción del precio de viviendas",
+    "dataset": "Ames Housing Dataset",
+    "variable_objetivo": "SalePrice",
+    "unidad_prediccion": "dólares estadounidenses",
+    "escenario": "Características seleccionadas",
+    "modelo": "RandomForestRegressor",
+    "features": [
+        "Overall Qual",
+        "Gr Liv Area",
+        "Garage Cars",
+        "Exter Qual",
+        "Garage Area",
+        "Total Bsmt SF"
+    ],
+    "r2_promedio_validacion_cruzada": 0.8537,
+    "mae_promedio_validacion_cruzada": 19986.617
+}
